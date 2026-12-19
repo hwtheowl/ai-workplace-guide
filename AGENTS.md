@@ -28,7 +28,7 @@ A static, beginner-oriented AI training site (Korean). The site does not call an
 
 ## Content rules
 
-- Fields `html`, `desc`, `goal`, `expected`, `steps[]`, `checks[]`, `tip`, `locked`, `confirm` are trusted author HTML. Never route user input into them.
+- Fields `html`, `desc`, `goal`, `expected`, `steps[]`, `checks[]`, `alert.title`, `alert.html`, `tip`, `locked`, `confirm` are trusted author HTML. `alert` renders a highlighted warning box after the checks; use it for one must-see action. Never route user input into them.
 - `prompts[].text` and `example` are plain text and are escaped. `[brackets]` in prompts render as "replace this" highlights; do not use brackets for literal text in prompts.
 - Never rename an existing task `id` (it is the progress key). New tasks need unique ids.
 - `draft` on a step: banner, disabled checkboxes, excluded from progress. `locked` on a task: lock note, excluded from progress.

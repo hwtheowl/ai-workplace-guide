@@ -340,6 +340,10 @@
       h += '<div class="checks"><h3 class="sub">확인 포인트</h3><ul>' +
         t.checks.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul></div>";
     }
+    if (t.alert) {
+      h += '<div class="task-alert" role="note"><p class="task-alert-title">' + t.alert.title + "</p><p>" +
+        t.alert.html + "</p></div>";
+    }
     if (t.tip) h += '<p class="tip"><span class="term-label">팁</span> ' + t.tip + "</p>";
 
     h += '<label class="complete' + (countable ? "" : " is-disabled") + '"><input type="checkbox" data-task="' +
