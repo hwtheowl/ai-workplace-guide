@@ -43,6 +43,8 @@ A static, beginner-oriented AI training site (Korean). The site does not call an
 - Do not create Sidekick tickets or other real data while developing content. The ticket-registration task stays `locked` until a test environment is confirmed.
 - Repository creation, visibility changes, and deployment require explicit user confirmation (account and disclosure scope).
 
+- `index.html` loads CSS/JS with a `?v=` version query. Bump it whenever CSS or JS changes, so GitHub Pages caching (10 min) never mixes new HTML with old scripts.
+
 ## Verification checklist
 
 1. `node --check assets/js/app.js` and load `content.js` in Node to check unique task ids and that `files[*].href` exist.
