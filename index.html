@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Workplace Guide</title>
+  <meta name="description" content="AI를 처음 쓰는 사람도 따라 하며 업무에 적용해 보는 실습 중심 AI 교육 가이드">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5bea'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span class="brand-text">AI Workplace Guide</span>
+    </a>
+    <div class="progress">
+      <span class="progress-label">전체 진행률 <strong id="progress-pct">0%</strong> <span class="progress-count" id="progress-count"></span></span>
+      <div class="progress-track" id="progress-bar" role="progressbar" aria-label="전체 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="stepnav" id="stepnav" aria-label="교육 단계"></nav>
+    <main id="main" class="content" tabindex="-1">
+      <noscript>
+        <p>이 사이트는 JavaScript가 필요해요. 브라우저 설정에서 JavaScript를 켜 주세요.</p>
+      </noscript>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
