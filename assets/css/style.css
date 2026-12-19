@@ -191,6 +191,26 @@ h1:focus, main:focus { outline: none; }
 .badge-lock { background: #eceff3; color: var(--muted); }
 .badge-confirm { background: var(--warn-weak); color: var(--warn); border: 1px solid #f5d6a8; }
 
+/* tabs */
+.tabs {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+}
+.tablist { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.tablist [role="tab"] {
+  font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 16px; border-radius: 10px;
+  border: 2px solid var(--line); background: #fff; color: var(--muted); min-width: 160px;
+}
+.tablist [role="tab"]:hover { border-color: #c7d3fb; }
+.tablist [role="tab"][aria-selected="true"] { border-color: var(--primary); background: var(--primary-weak); color: var(--primary-dark); }
+.tab-sub { font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+.tabpanel > .block { box-shadow: none; border: 0; padding: 0; }
+.tabpanel > .block + .block, .tabpanel > .callout { margin-top: 16px; }
+.tab-intro { margin-bottom: 16px; }
+.proc-body > :last-child { margin-bottom: 0.6em; }
+.proc-body ul, .proc-body ol { margin-bottom: 0.6em; }
+
 /* ---------- task card ---------- */
 
 .task { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -365,7 +385,8 @@ mark.ph { background: var(--mark); color: inherit; padding: 0 2px; border-radius
   .brand-text { display: none; }
   .progress-track { width: 90px; }
   .progress-count { display: none; }
-  .block, .goals, .worksheet { padding: 18px 16px; }
+  .block, .goals, .worksheet, .tabs { padding: 18px 16px; }
+  .tablist [role="tab"] { flex: 1; min-width: 0; }
   .callout { padding: 16px; }
   .terms, .step-cards, .field-row { grid-template-columns: minmax(0, 1fr); }
   .howto { grid-template-columns: repeat(2, minmax(0, 1fr)); }

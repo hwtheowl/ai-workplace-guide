@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Renders one annotated capture: annotate.html?k=<key from annotations.js>. Badge x/y is the badge center. -->
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; overflow: hidden; }
+  #stage { position: relative; overflow: hidden; }
+  #stage img { position: absolute; display: block; }
+  .box { position: absolute; border: 3px solid #e53935; border-radius: 6px; box-sizing: border-box; }
+  .mask { position: absolute; background: #d9dde4; }
+  .badge {
+    position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+    background: #e53935; color: #fff; font: 700 16px/24px "Segoe UI", Arial, sans-serif; text-align: center;
+    border: 2px solid #fff; box-sizing: border-box; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+</style>
+<script src="annotations.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+  var key = new URLSearchParams(location.search).get("k");
+  var a = window.ANNOT[key];
+  var stage = document.getElementById("stage");
+  stage.style.width = a.crop.w + "px";
+  stage.style.height = a.crop.h + "px";
+  var img = document.createElement("img");
+  img.src = a.src;
+  img.style.left = -a.crop.x + "px";
+  img.style.top = -a.crop.y + "px";
+  stage.appendChild(img);
+  a.marks.forEach(function (m) {
+    var el = document.createElement("div");
+    el.className = m.type;
+    el.style.left = (m.x - a.crop.x) + "px";
+    el.style.top = (m.y - a.crop.y) + "px";
+    if (m.w) el.style.width = m.w + "px";
+    if (m.h) el.style.height = m.h + "px";
+    if (m.type === "badge") el.textContent = m.n;
+    stage.appendChild(el);
+  });
+</script>
+</body>
+</html>

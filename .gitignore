@@ -9,3 +9,6 @@ Thumbs.db
 # Local secrets (never commit)
 .env
 .env.*
+
+# Raw screenshots before masking (never commit)
+captures-raw/

@@ -20,12 +20,20 @@ A static, beginner-oriented AI training site (Korean). The site does not call an
 - `assets/css/style.css` — styles; mobile breakpoints at 899px and 640px.
 - `practice-files/*.txt` — fictional practice documents. Their deliberate ambiguities are listed in `docs/requirements.md`; keep examples/checks in `content.js` consistent with them.
 
+## Images
+
+- Render images from HTML with headless Edge (no Pillow or other deps):
+  `msedge --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --user-data-dir=<temp dir> --window-size=W,H --screenshot=<out.png> file:///<abs path>.html`
+- `tools/` holds HTML sources for generated images. Raw user captures stay in `captures-raw/` (gitignored); publish only masked/annotated copies under `assets/img/`. Masks must be baked into the PNG, never CSS overlays.
+
 ## Content rules
 
 - Fields `html`, `desc`, `goal`, `expected`, `steps[]`, `checks[]`, `tip`, `locked`, `confirm` are trusted author HTML. Never route user input into them.
 - `prompts[].text` and `example` are plain text and are escaped. `[brackets]` in prompts render as "replace this" highlights; do not use brackets for literal text in prompts.
 - Never rename an existing task `id` (it is the progress key). New tasks need unique ids.
 - `draft` on a step: banner, disabled checkboxes, excluded from progress. `locked` on a task: lock note, excluded from progress.
+- `tabs` blocks (e.g. ChatGPT / Claude in STEP 04) hold explanation blocks only. Never put tasks inside tabs: progress counts top-level tasks only. The selected tab is saved in `state.tabs`.
+- `procedure` items may carry `prompts` (copy buttons) and `screenshot`.
 - All user input (worksheet) must go through `esc()` or `textContent`.
 
 ## Security and disclosure (critical)

@@ -3,7 +3,7 @@
 AI 사용 경험이 적은 사내 구성원이 **혼자 따라 하며** 실제 업무에 AI를 써 보도록 돕는 실습 중심 교육 웹사이트입니다.
 사이트가 AI를 실행하지 않고, 사용자가 자신의 AI 서비스(ChatGPT, Claude 등)에서 직접 실습합니다.
 
-- 6단계 커리큘럼(약 145분), 실습 24개, 실습용 가상 문서 4개
+- 6단계 커리큘럼(약 165분), 실습 24개, 실습용 가상 자료 7개
 - 프롬프트 복사, 실습 파일 다운로드, 결과 예시, 완료 체크, 진행률(브라우저 LocalStorage 저장)
 - PC·모바일 반응형, 순수 HTML/CSS/JS(외부 라이브러리·빌드 없음)
 
@@ -25,8 +25,10 @@ python -m http.server 8000 --bind 127.0.0.1
 index.html                 화면 뼈대
 assets/css/style.css       스타일
 assets/js/content.js       교육 콘텐츠(커리큘럼, 프롬프트, 예시) ← 내용 수정은 대부분 여기서
-assets/js/app.js           화면 그리기, 이동, 복사, 진행률 저장
-practice-files/            실습용 가상 문서(.txt)
+assets/js/app.js           화면 그리기, 이동, 복사, 진행률 저장, 탭
+assets/img/                안내용 스크린샷(가림·번호 표시 반영본)
+practice-files/            실습용 가상 문서·이미지
+tools/                     이미지 생성용 HTML과 스크립트(헤드리스 Edge)
 docs/                      요구사항, 결정사항, 진행 상황, 스크린샷 목록
 AGENTS.md                  AI 작업자용 안내
 ```

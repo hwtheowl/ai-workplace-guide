@@ -19,7 +19,7 @@
   /* ---------- storage ---------- */
 
   function loadState() {
-    var empty = { v: 1, done: {}, ws: {} };
+    var empty = { v: 1, done: {}, ws: {}, tabs: {} };
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return empty;
@@ -28,7 +28,8 @@
       return {
         v: 1,
         done: parsed.done && typeof parsed.done === "object" ? parsed.done : {},
-        ws: parsed.ws && typeof parsed.ws === "object" ? parsed.ws : {}
+        ws: parsed.ws && typeof parsed.ws === "object" ? parsed.ws : {},
+        tabs: parsed.tabs && typeof parsed.tabs === "object" ? parsed.tabs : {}
       };
     } catch (e) {
       storageOk = false;
@@ -238,9 +239,12 @@
       case "procedure":
         return '<section class="block"><h2>' + esc(block.title) + '</h2><ol class="procedure">' +
           block.items.map(function (it) {
-            return "<li><h3>" + esc(it.title) + "</h3><p>" + it.html + "</p>" +
+            return "<li><h3>" + esc(it.title) + '</h3><div class="proc-body">' + it.html + "</div>" +
+              (it.prompts || []).map(function (p) { return promptHtml(p, "복사해서 쓰기"); }).join("") +
               confirmHtml(it.confirm) + screenshotHtml(it.screenshot) + "</li>";
           }).join("") + "</ol></section>";
+      case "tabs":
+        return tabsHtml(block, step, ctx);
       case "task":
         return taskHtml(block, step, ctx);
       case "worksheet":
@@ -248,6 +252,38 @@
       default:
         return "";
     }
+  }
+
+  /* Tabs hold explanation blocks only (no tasks: tasks inside tabs are not counted for progress). */
+  function tabsHtml(block, step, ctx) {
+    var sel = Number(state.tabs[block.id]) || 0;
+    if (sel < 0 || sel >= block.tabs.length) sel = 0;
+    var id = esc(block.id);
+    return '<section class="tabs" data-tabs="' + id + '">' +
+      (block.title ? "<h2>" + esc(block.title) + "</h2>" : "") +
+      '<div class="tablist" role="tablist" aria-label="' + esc(block.title || "연결 방법") + '">' +
+      block.tabs.map(function (t, i) {
+        return '<button type="button" role="tab" id="tab-' + id + "-" + i + '" aria-controls="panel-' + id + "-" + i +
+          '" aria-selected="' + (i === sel) + '" tabindex="' + (i === sel ? 0 : -1) + '" data-tab="' + i + '">' +
+          esc(t.label) + (t.sub ? '<span class="tab-sub">' + esc(t.sub) + "</span>" : "") + "</button>";
+      }).join("") + "</div>" +
+      block.tabs.map(function (t, i) {
+        return '<div class="tabpanel" role="tabpanel" id="panel-' + id + "-" + i + '" aria-labelledby="tab-' + id + "-" + i +
+          '"' + (i === sel ? "" : " hidden") + ">" + (t.html ? '<div class="tab-intro">' + t.html + "</div>" : "") +
+          t.blocks.map(function (b) { return blockHtml(b, step, ctx); }).join("") + "</div>";
+      }).join("") + "</section>";
+  }
+
+  function selectTab(btn) {
+    var wrap = btn.closest("[data-tabs]");
+    var i = Number(btn.getAttribute("data-tab"));
+    wrap.querySelectorAll('[role="tab"]').forEach(function (b, j) {
+      b.setAttribute("aria-selected", String(j === i));
+      b.setAttribute("tabindex", j === i ? "0" : "-1");
+    });
+    wrap.querySelectorAll('[role="tabpanel"]').forEach(function (p, j) { p.hidden = j !== i; });
+    state.tabs[wrap.getAttribute("data-tabs")] = i;
+    saveState();
   }
 
   function taskHtml(t, step, ctx) {
@@ -613,7 +649,9 @@
     var btn = e.target.closest("button");
     if (!btn) return;
 
-    if (btn.hasAttribute("data-copy")) {
+    if (btn.getAttribute("role") === "tab") {
+      selectTab(btn);
+    } else if (btn.hasAttribute("data-copy")) {
       var text = promptStore[Number(btn.getAttribute("data-copy"))];
       copyText(text).then(function () {
         btn.textContent = "복사됨";
@@ -630,12 +668,22 @@
       }, function () { toast("복사하지 못했어요. 직접 드래그해서 복사해 주세요."); });
     } else if (btn.id === "reset-btn") {
       if (window.confirm("완료 체크와 워크시트 내용을 모두 지울까요? 되돌릴 수 없어요.")) {
-        state = { v: 1, done: {}, ws: {} };
+        state = { v: 1, done: {}, ws: {}, tabs: {} };
         saveState();
         route();
         toast("진행 상황을 초기화했어요.");
       }
     }
+  });
+
+  main.addEventListener("keydown", function (e) {
+    var tab = e.target.closest && e.target.closest('[role="tab"]');
+    if (!tab || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    var tabs = Array.prototype.slice.call(tab.parentNode.querySelectorAll('[role="tab"]'));
+    var next = tabs[(tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    selectTab(next);
+    next.focus();
+    e.preventDefault();
   });
 
   main.addEventListener("change", function (e) {
