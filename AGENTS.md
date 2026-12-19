@@ -17,7 +17,7 @@ A static, beginner-oriented AI training site (Korean). The site does not call an
 
 - `assets/js/content.js` — all curriculum content (`window.AWG_CONTENT`). Most edits happen here.
 - `assets/js/app.js` — hash router (`#/`, `#/step/NN`, `#/step/NN/<taskId>`), rendering, copy, progress (`localStorage` key `awg-progress-v1`), STEP 06 worksheet.
-- `assets/css/style.css` — styles; mobile breakpoints at 899px and 640px.
+- `assets/css/style.css` — styles; mobile breakpoints at 899px and 640px. Dark palette in `:root` (default), light palette in `:root[data-theme="light"]`. Use color variables only, never hard-coded colors, so both themes work. Theme choice is stored in `localStorage` key `awg-theme`.
 - `practice-files/*.txt` — fictional practice documents. Their deliberate ambiguities are listed in `docs/requirements.md`; keep examples/checks in `content.js` consistent with them.
 
 ## Images

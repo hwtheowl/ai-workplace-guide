@@ -7,7 +7,11 @@
   <meta name="description" content="AI를 처음 쓰는 사람도 따라 하며 업무에 적용해 보는 실습 중심 AI 교육 가이드">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0f141f">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    // Apply the saved theme before first paint. Default is dark.
+    try { if (localStorage.getItem("awg-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5bea'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -15,10 +19,13 @@
   <a class="skip-link" href="#main">본문으로 바로가기</a>
 
   <header class="topbar">
-    <a class="brand" href="#/">
-      <span class="brand-mark" aria-hidden="true">AI</span>
-      <span class="brand-text">AI Workplace Guide</span>
-    </a>
+    <div class="topbar-left">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span class="brand-text">AI Workplace Guide</span>
+      </a>
+      <button type="button" class="theme-toggle" id="theme-toggle"></button>
+    </div>
     <div class="progress">
       <span class="progress-label">전체 진행률 <strong id="progress-pct">0%</strong> <span class="progress-count" id="progress-count"></span></span>
       <div class="progress-track" id="progress-bar" role="progressbar" aria-label="전체 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">

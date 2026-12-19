@@ -735,6 +735,33 @@
     updateWorksheetOutputs();
   });
 
+  /* ---------- theme (default dark, saved separately from progress) ---------- */
+
+  var THEME_KEY = "awg-theme";
+  var themeBtn = document.getElementById("theme-toggle");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function applyTheme(theme) {
+    if (theme === "light") document.documentElement.setAttribute("data-theme", "light");
+    else document.documentElement.removeAttribute("data-theme");
+    var light = theme === "light";
+    themeBtn.innerHTML = '<span aria-hidden="true">' + (light ? "☾" : "☀") + "</span> " + (light ? "다크" : "라이트");
+    themeBtn.setAttribute("aria-label", light ? "어두운 화면으로 바꾸기" : "밝은 화면으로 바꾸기");
+    themeBtn.title = themeBtn.getAttribute("aria-label");
+    if (themeMeta) themeMeta.setAttribute("content", light ? "#ffffff" : "#0f141f");
+  }
+
+  themeBtn.addEventListener("click", function () {
+    var next = currentTheme() === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* storage blocked: theme lasts for this page only */ }
+  });
+  applyTheme(currentTheme());
+
   window.addEventListener("hashchange", route);
   window.addEventListener("beforeunload", function () { clearTimeout(saveTimer); saveState(); });
 
