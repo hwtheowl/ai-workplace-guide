@@ -166,7 +166,6 @@ window.AWG_CONTENT = {
             "입력창 근처에서 <strong>파일 첨부 버튼</strong>(+ 또는 클립 모양)을 찾아요. STEP 03에서 써요.",
             "왼쪽 메뉴 등에서 <strong>프로젝트</strong> 메뉴가 있는지 확인해요. 없어도 괜찮아요."
           ],
-          screenshot: { id: "SS-01-01", caption: "AI 서비스 기본 화면: 새 대화, 모델 선택, 파일 첨부 버튼 위치" },
           expected: "새 대화를 열 수 있고, 모델 이름과 파일 첨부 버튼 위치를 알게 돼요.",
           checks: [
             "새 대화 버튼 위치를 알아요.",
@@ -369,11 +368,6 @@ window.AWG_CONTENT = {
           type: "text",
           title: "파일을 AI에 첨부하는 방법",
           html: "<ol><li>AI 서비스에서 새 대화를 열어요.</li><li>입력창 근처의 <strong>+ 또는 클립 모양 버튼</strong>을 눌러 내려받은 파일을 선택해요. 파일을 입력창으로 끌어다 놓아도 되는 서비스가 많아요.</li><li>파일이 올라간 걸 확인한 뒤 프롬프트를 붙여넣어 보내요.</li></ol><p><strong>첨부가 안 되나요?</strong> 파일을 메모장으로 열어 내용을 전부 복사한 뒤, 프롬프트 아래에 붙여넣어도 돼요.</p>"
-        },
-        {
-          type: "screenshot",
-          id: "SS-03-01",
-          caption: "AI 서비스 입력창에서 파일을 첨부하는 모습"
         },
         {
           type: "callout",
