@@ -124,12 +124,26 @@ h1:focus, main:focus { outline: none; }
   background: var(--primary-fill); color: #fff; font-size: 0.85rem; letter-spacing: 0.02em;
 }
 .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.theme-toggle {
-  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
-  border: 1px solid var(--line-strong); border-radius: 99px; background: var(--surface-2); color: var(--text);
-  font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+/* theme switch: knob left + moon = dark, knob right + sun = light */
+.theme-switch {
+  position: relative; flex-shrink: 0; width: 58px; height: 26px; padding: 0;
+  border-radius: 99px; cursor: pointer;
+  background: #202738; border: 2px solid #f5f7fb33;
 }
-.theme-toggle:hover { border-color: var(--primary); color: var(--primary-dark); }
+.theme-knob {
+  position: absolute; top: 1px; left: 1px; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #202738; border: 2px solid #f5f7fb; color: #f5f7fb;
+  transition: transform 0.2s ease;
+}
+.theme-knob svg { width: 11px; height: 11px; fill: currentColor; stroke: currentColor; stroke-width: 0; }
+.theme-knob .icon-sun { display: none; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.theme-knob .icon-sun circle { fill: currentColor; stroke: none; }
+:root[data-theme="light"] .theme-switch { background: #f6f8fc; border-color: #202738; }
+:root[data-theme="light"] .theme-knob { transform: translateX(32px); background: #f6f8fc; border-color: #202738; color: #202738; }
+:root[data-theme="light"] .theme-knob .icon-moon { display: none; }
+:root[data-theme="light"] .theme-knob .icon-sun { display: block; }
+.theme-switch:hover .theme-knob { box-shadow: 0 0 0 3px var(--primary-weak); }
 .progress { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .progress-label { font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
 .progress-label strong { color: var(--text); }

@@ -749,9 +749,9 @@
     if (theme === "light") document.documentElement.setAttribute("data-theme", "light");
     else document.documentElement.removeAttribute("data-theme");
     var light = theme === "light";
-    themeBtn.innerHTML = '<span aria-hidden="true">' + (light ? "☾" : "☀") + "</span> " + (light ? "다크" : "라이트");
-    themeBtn.setAttribute("aria-label", light ? "어두운 화면으로 바꾸기" : "밝은 화면으로 바꾸기");
-    themeBtn.title = themeBtn.getAttribute("aria-label");
+    // role="switch": checked means dark mode is on.
+    themeBtn.setAttribute("aria-checked", light ? "false" : "true");
+    themeBtn.title = light ? "다크 모드 켜기" : "다크 모드 끄기";
     if (themeMeta) themeMeta.setAttribute("content", light ? "#ffffff" : "#0f141f");
   }
 
